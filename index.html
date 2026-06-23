@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>조선요괴전 · 귀문 | Joseon Yogoe Exhibition</title>
+<meta name="description" content="끝까지 살아 나올 자신이 있는가? 조선의 잊혀진 여덟 요괴가 600년 봉인을 깨고 깨어난다 — 몰입형 K-호러 체험전시 '조선요괴전'." />
+<meta property="og:title" content="조선요괴전 · 귀문" />
+<meta property="og:description" content="끝까지 살아 나올 자신이 있는가? — 몰입형 K-호러 체험전시" />
+<meta property="og:image" content="assets/poster.jpg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Myeongjo:wght@400;700;800&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css" />
+<style>
+  :root{
+    --ink:#080605; --ink-2:#100b0a; --panel:#15100e;
+    --oxblood:#3d0a0e; --blood:#8b0e1a; --blood-br:#c8202e;
+    --ember:#cf6b34; --bone:#e9e1d2; --bone-dim:#a9a08e;
+    --gold:#c9a24a; --line:rgba(201,162,74,.16);
+    --serif:"Nanum Myeongjo",serif; --soft:"Gowun Batang",serif;
+    --sans:"Pretendard Variable",Pretendard,system-ui,sans-serif;
+    --ease:cubic-bezier(.16,1,.3,1);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--ink);color:var(--bone);font-family:var(--sans);line-height:1.75;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  ::selection{background:var(--blood);color:#fff}
+  img{display:block;max-width:100%}
+  a{color:inherit;text-decoration:none}
+  h1,h2,h3{font-weight:400}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:60;display:flex;align-items:center;justify-content:space-between;
+    padding:1.1rem clamp(1.2rem,4vw,3rem);transition:background .5s,backdrop-filter .5s,padding .5s;}
+  nav.solid{background:rgba(8,6,5,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding-top:.8rem;padding-bottom:.8rem}
+  .nav__brand{font-family:var(--serif);font-weight:800;font-size:1.15rem;letter-spacing:.18em;color:#fff}
+  .nav__brand .b{color:var(--blood-br)}
+  .nav__menu{display:flex;gap:clamp(1rem,2.4vw,2.2rem);font-size:.86rem;letter-spacing:.06em}
+  .nav__menu a{color:var(--bone-dim);position:relative;padding:.3rem 0;transition:color .3s}
+  .nav__menu a:hover{color:#fff}
+  .nav__menu a::after{content:"";position:absolute;left:0;bottom:0;width:0;height:1px;background:var(--blood-br);transition:width .35s var(--ease)}
+  .nav__menu a:hover::after{width:100%}
+  .nav__cta{font-size:.84rem;letter-spacing:.08em;border:1px solid var(--gold);color:var(--gold);padding:.5rem 1.1rem;border-radius:999px;transition:.3s}
+  .nav__cta:hover{background:var(--gold);color:#0a0807}
+  @media(max-width:760px){.nav__menu{display:none}}
+
+  /* HERO */
+  .hero{position:relative;min-height:100svh;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.4rem 3rem}
+  .hero__img{position:absolute;inset:0;background:url('assets/bestiary/dueoksini.jpg') center 30%/cover no-repeat;transform:scale(1.06);animation:ken 28s ease-in-out infinite alternate}
+  @keyframes ken{to{transform:scale(1.16)}}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,6,5,.7) 0%,rgba(8,6,5,.28) 32%,rgba(8,6,5,.5) 68%,var(--ink) 99%)}
+  .hero__inner{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:0;animation:rise 1.4s var(--ease) both}
+  @keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .hero__eyebrow{font-size:.74rem;letter-spacing:.5em;text-transform:uppercase;color:var(--gold);margin-bottom:1.6rem}
+  .hero__title{font-family:var(--serif);font-weight:800;font-size:clamp(3.4rem,12vw,8rem);line-height:.98;letter-spacing:.04em;color:#fff;text-shadow:0 6px 50px rgba(0,0,0,.85),0 0 70px rgba(139,14,26,.4)}
+  .hero__gate{margin-top:1.1rem;font-family:var(--serif);font-size:clamp(.9rem,2.4vw,1.1rem);letter-spacing:.36em;color:var(--blood-br)}
+  .hero__tag{margin-top:1.6rem;font-family:var(--soft);font-size:clamp(1.05rem,2.8vw,1.4rem);color:var(--bone);letter-spacing:.04em;text-shadow:0 2px 20px rgba(0,0,0,.9)}
+  .hero__cue{position:absolute;bottom:2rem;z-index:2;display:flex;flex-direction:column;align-items:center;gap:.7rem;color:var(--bone-dim)}
+  .hero__cue .ln{width:1px;height:48px;background:linear-gradient(var(--gold),transparent);animation:grow 2.4s var(--ease) infinite}
+  .hero__cue span{font-size:.68rem;letter-spacing:.4em}
+  @keyframes grow{0%,100%{opacity:.3;transform:scaleY(.5)}50%{opacity:1;transform:scaleY(1)}}
+
+  /* SECTION SHELL */
+  section{position:relative}
+  .wrap{max-width:1200px;margin:0 auto;padding:clamp(5rem,11vw,9rem) clamp(1.3rem,5vw,3rem)}
+  .eyebrow{font-size:.72rem;letter-spacing:.46em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem}
+  .display{font-family:var(--serif);font-weight:800;font-size:clamp(2.1rem,5.6vw,3.5rem);line-height:1.2;color:#fff;letter-spacing:.02em}
+  .display .b{color:var(--blood-br)}
+  .body{margin-top:1.6rem;max-width:60ch;color:var(--bone-dim);font-family:var(--soft);font-size:clamp(1.02rem,2.3vw,1.2rem);line-height:1.95}
+
+  /* NARRATIVE (귀문) */
+  .gate{background:
+      radial-gradient(120% 90% at 80% 10%, rgba(139,14,26,.28), transparent 55%),
+      linear-gradient(180deg,var(--ink),#120a09 60%,var(--ink))}
+  .gate__grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(2rem,5vw,4.5rem);align-items:center}
+  .gate__poster{position:relative;justify-self:center}
+  .gate__poster img{width:min(360px,80vw);border-radius:6px;box-shadow:0 40px 90px -30px rgba(139,14,26,.7),0 0 0 1px rgba(201,162,74,.2)}
+  .gate__poster::before{content:"鬼門";position:absolute;top:-2.4rem;right:-1rem;font-family:var(--serif);font-size:5rem;color:rgba(201,162,74,.12);z-index:-1;letter-spacing:.1em}
+  .kicker{font-family:var(--serif);color:var(--gold);font-size:1.05rem;letter-spacing:.1em;margin-bottom:.6rem}
+  @media(max-width:860px){.gate__grid{grid-template-columns:1fr;gap:2.5rem}.gate__poster{order:-1}}
+
+  /* BESTIARY */
+  .bestiary{background:#060403}
+  .best__head{display:flex;align-items:flex-end;justify-content:space-between;gap:1rem;flex-wrap:wrap;margin-bottom:2.4rem}
+  .stage{position:relative;height:min(74vh,680px);border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#000}
+  .slide{position:absolute;inset:0;opacity:0;transition:opacity 1s var(--ease);pointer-events:none}
+  .slide.on{opacity:1;pointer-events:auto}
+  .slide__bg{position:absolute;inset:0;background-size:cover;background-position:center;transform:scale(1.04);transition:transform 6s ease}
+  .slide.on .slide__bg{transform:scale(1.12)}
+  .slide::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,4,3,.9) 0%,rgba(6,4,3,.45) 40%,transparent 70%),linear-gradient(0deg,rgba(6,4,3,.85),transparent 45%)}
+  .slide__txt{position:absolute;left:clamp(1.5rem,4vw,3.2rem);bottom:clamp(1.5rem,4vw,2.8rem);z-index:2;max-width:60%}
+  .slide__hanja{font-family:var(--serif);font-size:1rem;color:var(--gold);letter-spacing:.3em;margin-bottom:.5rem}
+  .slide__kr{font-family:var(--serif);font-weight:800;font-size:clamp(2.4rem,6vw,4.2rem);color:#fff;line-height:1;text-shadow:0 4px 30px rgba(0,0,0,.8)}
+  .slide__rom{margin-top:.7rem;font-size:.8rem;letter-spacing:.4em;text-transform:uppercase;color:var(--blood-br)}
+  .stage__nav{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:100%;display:flex;justify-content:space-between;padding:0 1rem;pointer-events:none}
+  .stage__nav button{pointer-events:auto;width:50px;height:50px;border-radius:50%;border:1px solid rgba(233,225,210,.25);background:rgba(8,6,5,.4);color:#fff;cursor:pointer;display:flex;align-items:center;justify-content:center;backdrop-filter:blur(4px);transition:.3s}
+  .stage__nav button:hover{background:var(--blood);border-color:var(--blood)}
+  .stage__nav svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2}
+  .stage__count{position:absolute;top:1.3rem;right:1.5rem;z-index:5;font-family:var(--serif);font-size:1rem;letter-spacing:.1em;color:#fff}
+  .stage__count .c{color:var(--blood-br)}
+  .thumbs{display:grid;grid-template-columns:repeat(8,1fr);gap:.6rem;margin-top:1rem}
+  .thumbs button{aspect-ratio:1;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:pointer;padding:0;background:#000;opacity:.45;transition:opacity .3s,border-color .3s,transform .3s}
+  .thumbs button.on{opacity:1;border-color:var(--gold);transform:translateY(-3px)}
+  .thumbs img{width:100%;height:100%;object-fit:cover}
+  @media(max-width:760px){.slide__txt{max-width:80%}.thumbs{grid-template-columns:repeat(4,1fr)}}
+
+  /* INFO */
+  .info{background:linear-gradient(180deg,var(--ink),#0d0a09)}
+  .info__grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1.6rem;margin-top:2.6rem}
+  .info__card{padding:1.8rem 1.6rem;border:1px solid var(--line);border-radius:12px;background:var(--panel)}
+  .info__card .k{font-size:.74rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);margin-bottom:.7rem}
+  .info__card .v{font-family:var(--serif);font-size:1.25rem;color:#fff;line-height:1.5}
+  .info__card .v small{display:block;font-family:var(--sans);font-size:.86rem;color:var(--bone-dim);margin-top:.4rem;letter-spacing:0}
+  .badge{display:inline-block;font-size:.7rem;letter-spacing:.14em;padding:.25rem .7rem;border:1px solid var(--bone-dim);border-radius:999px;color:var(--bone-dim);margin-bottom:1rem}
+  .partners{margin-top:2.4rem;font-size:.84rem;color:var(--bone-dim);line-height:2}
+  .partners b{color:var(--bone);font-weight:400;font-family:var(--serif);letter-spacing:.04em}
+
+  /* NEXT / 차기 */
+  .next{position:relative;text-align:center;background:radial-gradient(100% 100% at 50% 0%,rgba(139,14,26,.25),var(--ink) 60%)}
+  .next .display{margin:0 auto}
+  .next .body{margin:1.6rem auto 0;text-align:center}
+  .next__contact{margin-top:2.2rem;display:inline-flex;gap:.7rem;align-items:center;font-family:var(--serif);font-size:1.1rem;color:var(--gold);border:1px solid var(--gold);padding:.8rem 1.8rem;border-radius:999px;transition:.3s}
+  .next__contact:hover{background:var(--gold);color:#0a0807}
+
+  /* PRESS (stub) */
+  .press{background:#060403}
+  .press__note{margin-top:1.4rem;color:var(--bone-dim);font-family:var(--soft)}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line);background:var(--ink);padding:3.4rem clamp(1.3rem,5vw,3rem)}
+  .foot__top{max-width:1200px;margin:0 auto;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1.5rem;align-items:flex-end}
+  .foot__brand{font-family:var(--serif);font-weight:800;font-size:1.4rem;color:#fff;letter-spacing:.06em}
+  .foot__brand .b{color:var(--blood-br)}
+  .foot__cred{font-size:.78rem;color:var(--bone-dim);line-height:1.9;text-align:right}
+  .foot__cred b{color:var(--bone);font-weight:400}
+  .foot__copy{max-width:1200px;margin:2rem auto 0;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.74rem;color:var(--bone-dim);letter-spacing:.04em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
+  @media(max-width:640px){.foot__cred{text-align:left}}
+
+  /* reveal */
+  .rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+  .rv.in{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+  <nav id="nav">
+    <a class="nav__brand" href="#top">조선<span class="b">요괴</span>전</a>
+    <div class="nav__menu">
+      <a href="#gate">전시 소개</a>
+      <a href="#bestiary">여덟 요괴</a>
+      <a href="#info">관람 안내</a>
+      <a href="#next">차기 전시</a>
+      <a href="#press">소식</a>
+    </div>
+    <a class="nav__cta" href="#info">관람 안내</a>
+  </nav>
+
+  <header class="hero" id="top">
+    <div class="hero__img"></div>
+    <div class="hero__inner">
+      <div class="hero__eyebrow">몰입형 K-Horror 체험전시</div>
+      <h1 class="hero__title">조선요괴전</h1>
+      <div class="hero__gate">鬼門 · 귀문</div>
+      <p class="hero__tag">끝까지 살아 나올 자신이 있는가?</p>
+    </div>
+    <div class="hero__cue"><div class="ln"></div><span>SCROLL</span></div>
+  </header>
+
+  <!-- 귀문 서사 -->
+  <section class="gate" id="gate">
+    <div class="wrap gate__grid">
+      <div class="rv">
+        <p class="eyebrow">The Gate · 鬼門</p>
+        <p class="kicker">세종 2년, 봉인되었다.</p>
+        <h2 class="display">600년의 봉인이 풀리고<br/><span class="b">귀문</span>이 열린다.</h2>
+        <p class="body">조선 곳곳에서 사람들을 두렵게 했던 요괴들은 오래전 굳게 봉인되었다. 그리고 600년이 흐른 지금, 귀문(鬼門)이 다시 열리며 잊혀졌던 여덟 요괴가 깨어난다. 관람객은 영상·사운드·조명·인터랙티브 연출로 되살아난 요괴들을 직접 마주하고, 다시 봉인하는 임무에 나선다.</p>
+        <p class="body" style="font-family:var(--sans);font-size:.95rem;color:var(--gold);letter-spacing:.04em;margin-top:1.4rem">“끝까지 살아 나올 자신이 있는가?”</p>
+      </div>
+      <div class="gate__poster rv">
+        <img src="assets/poster.jpg" alt="조선요괴전 포스터" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 여덟 요괴 -->
+  <section class="bestiary" id="bestiary">
+    <div class="wrap">
+      <div class="best__head rv">
+        <div>
+          <p class="eyebrow">Eight Yogoe · 八妖</p>
+          <h2 class="display">여덟 요괴</h2>
+        </div>
+        <p class="body" style="margin-top:0;max-width:34ch;font-size:1rem">설화 속에서 전해 내려온 조선의 여덟 요괴. 각자의 사연과 공포를 품고 귀문 너머에서 깨어난다.</p>
+      </div>
+
+      <div class="stage rv" id="stage">
+        <div class="stage__count"><span class="c" id="cNow">01</span> / 08</div>
+        <div class="stage__nav">
+          <button id="prev" aria-label="이전"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button>
+          <button id="next" aria-label="다음"><svg viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></svg></button>
+        </div>
+        <!-- slides injected -->
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+  </section>
+
+  <!-- 관람 안내 -->
+  <section class="info" id="info">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Visit</p>
+        <h2 class="display">관람 안내</h2>
+      </div>
+      <div class="info__grid rv">
+        <div class="info__card">
+          <div class="k">지난 전시</div>
+          <div class="v">조선요괴전 : 귀문<small>2025.09.06 (토) – 11.02 (일) · 종료</small></div>
+        </div>
+        <div class="info__card">
+          <div class="k">장소</div>
+          <div class="v">레조네 홍대<small>서울 마포구 양화로23길 22-7</small></div>
+        </div>
+        <div class="info__card">
+          <div class="k">형식</div>
+          <div class="v">몰입형 공포체험전<small>영상 · 사운드 · 조명 · 인터랙티브</small></div>
+        </div>
+        <div class="info__card">
+          <div class="k">함께한 행사</div>
+          <div class="v">한국요괴 일러스트 공모전<small>선정작 전시 및 굿즈 제작</small></div>
+        </div>
+      </div>
+      <div class="partners rv">
+        <span class="badge">티켓 예매처 (지난 전시)</span><br/>
+        인터파크 · NOL · YES24 · 티켓링크
+      </div>
+    </div>
+  </section>
+
+  <!-- 차기 전시 -->
+  <section class="next" id="next">
+    <div class="wrap rv">
+      <p class="eyebrow">Next Chapter</p>
+      <h2 class="display">귀문은 다시 열린다.</h2>
+      <p class="body">조선요괴전은 더 큰 규모의 다음 장(章)을 준비하고 있습니다. 전시·제휴·투자 문의를 환영합니다.</p>
+      <a class="next__contact" href="mailto:sunny@sunnyent.co.kr">sunny@sunnyent.co.kr</a>
+    </div>
+  </section>
+
+  <!-- 소식 / 언론 (마지막 단계에 기사 링크 추가) -->
+  <section class="press" id="press">
+    <div class="wrap rv">
+      <p class="eyebrow">News · Press</p>
+      <h2 class="display">소식 / 언론보도</h2>
+      <p class="press__note">언론 보도 기사 링크가 이 섹션에 정리됩니다.</p>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot__top">
+      <div class="foot__brand">조선<span class="b">요괴</span>전</div>
+      <div class="foot__cred">
+        주최 <b>(주)스타코링크</b> · 공동주최 및 주관 <b>(주)써니엔터테인먼트</b><br/>
+        메인 프로덕션 <b>피시스아카이브 · 자니브로스</b> · 후원 <b>어반플레이 · 쿠움파트너스 · 에스엘엠앤씨</b>
+      </div>
+    </div>
+    <div class="foot__copy">
+      <span>© 2025 SUNNY ENTERTAINMENT Co., Ltd. All rights reserved.</span>
+      <span>IMMERSIVE K-HORROR EXPERIENCE · JOSEON YOGOE</span>
+    </div>
+  </footer>
+
+  <script>
+    // nav solid on scroll
+    const nav=document.getElementById('nav');
+    addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40));
+
+    // reveal
+    const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.14});
+    document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+    // bestiary carousel
+    const YOKAI=[
+      {kr:'구미호',rom:'Gumiho',h:'一'},
+      {kr:'두억시니',rom:'Dueoksini',h:'二'},
+      {kr:'어둑시니',rom:'Eoduksini',h:'三'},
+      {kr:'창귀',rom:'Chang-gwi',h:'四'},
+      {kr:'수살귀',rom:'Susalgwi',h:'五'},
+      {kr:'새타니',rom:'Saetani',h:'六'},
+      {kr:'지하국대적',rom:'Jihaguk-daejeok',h:'七'},
+      {kr:'신기원요',rom:'Singiwonyo',h:'八'}
+    ];
+    const file=['gumiho','dueoksini','eoduksini','changgwi','susalgwi','saetani','jihaguk','singiwonyo'];
+    const stage=document.getElementById('stage'), thumbs=document.getElementById('thumbs'), cNow=document.getElementById('cNow');
+    let cur=0;
+    YOKAI.forEach((y,i)=>{
+      const s=document.createElement('div'); s.className='slide'+(i===0?' on':'');
+      s.innerHTML=`<div class="slide__bg" style="background-image:url('assets/bestiary/${file[i]}.jpg')"></div>
+        <div class="slide__txt"><div class="slide__hanja">妖 ${y.h}</div><div class="slide__kr">${y.kr}</div><div class="slide__rom">${y.rom}</div></div>`;
+      stage.appendChild(s);
+      const t=document.createElement('button'); t.className=i===0?'on':''; t.innerHTML=`<img src="assets/bestiary/${file[i]}.jpg" alt="${y.kr}">`;
+      t.addEventListener('click',()=>go(i)); thumbs.appendChild(t);
+    });
+    const slides=[...stage.querySelectorAll('.slide')], tbtns=[...thumbs.children];
+    function go(i){
+      cur=(i+YOKAI.length)%YOKAI.length;
+      slides.forEach((s,k)=>s.classList.toggle('on',k===cur));
+      tbtns.forEach((t,k)=>t.classList.toggle('on',k===cur));
+      cNow.textContent=String(cur+1).padStart(2,'0');
+    }
+    document.getElementById('next').addEventListener('click',()=>go(cur+1));
+    document.getElementById('prev').addEventListener('click',()=>go(cur-1));
+    addEventListener('keydown',e=>{if(e.key==='ArrowRight')go(cur+1);else if(e.key==='ArrowLeft')go(cur-1);});
+    // swipe
+    let sx=0; stage.addEventListener('touchstart',e=>sx=e.touches[0].clientX,{passive:true});
+    stage.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx;if(dx<-40)go(cur+1);else if(dx>40)go(cur-1);},{passive:true});
+  </script>
+</body>
+</html>
