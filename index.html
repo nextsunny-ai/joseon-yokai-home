@@ -137,6 +137,56 @@
   .foot__copy{max-width:1200px;margin:2rem auto 0;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.74rem;color:var(--bone-dim);letter-spacing:.04em;display:flex;justify-content:space-between;flex-wrap:wrap;gap:.6rem}
   @media(max-width:640px){.foot__cred{text-align:left}}
 
+  /* GALLERY */
+  .gallery{background:#060403}
+  .gal__grid{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:175px;grid-auto-flow:dense;gap:.7rem;margin-top:2.6rem}
+  .gal__item{position:relative;overflow:hidden;border-radius:10px;cursor:pointer;border:1px solid var(--line);background:#15100e}
+  .gal__item img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease);filter:saturate(.96)}
+  .gal__item:hover img{transform:scale(1.07)}
+  .gal__item::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(6,4,3,.65),transparent 55%);opacity:0;transition:opacity .4s}
+  .gal__item:hover::after{opacity:1}
+  .gal__cap{position:absolute;left:.95rem;bottom:.75rem;z-index:2;font-size:.82rem;color:#fff;letter-spacing:.04em;opacity:0;transform:translateY(6px);transition:.4s}
+  .gal__item:hover .gal__cap{opacity:1;transform:none}
+  .gal__item.w{grid-column:span 2}
+  .gal__item.h{grid-row:span 2}
+  @media(max-width:760px){.gal__grid{grid-template-columns:repeat(2,1fr);grid-auto-rows:140px}.gal__item.w{grid-column:span 2}.gal__item.h{grid-row:span 1}}
+
+  /* 요괴어 SCRIPT */
+  .script{background:linear-gradient(180deg,#060403,#0d0a09)}
+  .script__grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,4rem);align-items:center;margin-top:2.6rem}
+  .script__chart{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#efe7d6}
+  .script__chart img{width:100%}
+  .script__words{display:grid;gap:1rem}
+  .word{display:flex;align-items:center;gap:1.3rem;padding:1.05rem 1.4rem;border:1px solid var(--line);border-radius:10px;background:#000}
+  .word__g{height:40px;display:flex;align-items:center}
+  .word__g img{height:40px;width:auto;filter:brightness(1.4)}
+  .word .m{font-family:var(--serif);color:#fff;font-size:1.15rem;line-height:1.3}
+  .word .m small{display:block;color:var(--bone-dim);font-size:.8rem;font-family:var(--sans);letter-spacing:.02em;margin-top:.15rem}
+  @media(max-width:760px){.script__grid{grid-template-columns:1fr}}
+
+  /* 요괴다방 CAFE */
+  .cafe{background:#060403}
+  .cafe__macs{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.6rem}
+  .mac{aspect-ratio:1;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#15100e}
+  .mac img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+  .mac:hover img{transform:scale(1.1) rotate(-2deg)}
+  @media(max-width:760px){.cafe__macs{grid-template-columns:repeat(2,1fr)}}
+
+  /* 굿즈 GOODS */
+  .goods{background:linear-gradient(180deg,#0d0a09,var(--ink))}
+  .goods__grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:2.4rem}
+  .goods__grid .gi{position:relative;border-radius:10px;overflow:hidden;border:1px solid var(--line);cursor:pointer}
+  .goods__grid img{width:100%;aspect-ratio:4/3;object-fit:cover;transition:transform .7s var(--ease)}
+  .goods__grid .gi:hover img{transform:scale(1.07)}
+  @media(max-width:760px){.goods__grid{grid-template-columns:1fr}}
+
+  /* LIGHTBOX */
+  .lb{position:fixed;inset:0;z-index:120;background:rgba(6,4,3,.96);display:none;align-items:center;justify-content:center;padding:2rem}
+  .lb.open{display:flex}
+  .lb img{max-width:92vw;max-height:88vh;border-radius:6px;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+  .lb__x{position:absolute;top:1.2rem;right:1.6rem;color:var(--bone-dim);cursor:pointer;font-size:2.2rem;line-height:1;transition:color .3s}
+  .lb__x:hover{color:#fff}
+
   /* reveal */
   .rv{opacity:0;transform:translateY(30px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
   .rv.in{opacity:1;transform:none}
@@ -149,9 +199,10 @@
     <div class="nav__menu">
       <a href="#gate">전시 소개</a>
       <a href="#bestiary">여덟 요괴</a>
+      <a href="#gallery">둘러보기</a>
+      <a href="#script">요괴어</a>
+      <a href="#cafe">요괴다방</a>
       <a href="#info">관람 안내</a>
-      <a href="#next">차기 전시</a>
-      <a href="#press">소식</a>
     </div>
     <a class="nav__cta" href="#info">관람 안내</a>
   </nav>
@@ -203,6 +254,78 @@
         <!-- slides injected -->
       </div>
       <div class="thumbs" id="thumbs"></div>
+    </div>
+  </section>
+
+  <!-- 전시 둘러보기 (현장) -->
+  <section class="gallery" id="gallery">
+    <div class="wrap">
+      <div class="best__head rv">
+        <div>
+          <p class="eyebrow">The Exhibition · 現場</p>
+          <h2 class="display">전시 둘러보기</h2>
+        </div>
+        <p class="body" style="margin-top:0;max-width:34ch;font-size:1rem">2025년 가을, 두 달간 홍대를 찾은 관람객들이 마주한 귀문의 세계.</p>
+      </div>
+      <div class="gal__grid rv" id="galGrid"></div>
+    </div>
+  </section>
+
+  <!-- 요괴어 -->
+  <section class="script" id="script">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Yogoe Script · 妖怪語</p>
+        <h2 class="display">요괴들의 문자, <span class="b">요괴어</span></h2>
+        <p class="body">조선요괴전은 전시만의 고유 문자 ‘요괴어’를 만들었다. 한글의 자음과 모음에 하나씩 대응하는 기호 체계로, 굿즈와 사이니지 곳곳에 새겨진 글자를 직접 해독하는 재미를 더한다.</p>
+      </div>
+      <div class="script__grid">
+        <div class="script__chart rv"><img src="assets/script/chart.jpg" alt="요괴어 읽는 법" /></div>
+        <div class="script__words rv">
+          <div class="word"><span class="word__g"><img src="assets/script/word_hi.jpg" alt=""></span><span class="m">안녕<small>요괴어로 새긴 인사</small></span></div>
+          <div class="word"><span class="word__g"><img src="assets/script/word_see.jpg" alt=""></span><span class="m">내가 보이니<small>티셔츠 굿즈 문구</small></span></div>
+          <div class="word"><span class="word__g"><img src="assets/script/word_exorcise.jpg" alt=""></span><span class="m">퇴귀 (退鬼)<small>요괴를 물리치다</small></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 요괴다방 -->
+  <section class="cafe" id="cafe">
+    <div class="wrap">
+      <div class="best__head rv">
+        <div>
+          <p class="eyebrow">Yogoe Cafe · 妖怪茶房</p>
+          <h2 class="display">요괴다방</h2>
+        </div>
+        <p class="body" style="margin-top:0;max-width:36ch;font-size:1rem">여덟 요괴가 디저트가 되었다. 전시와 함께 운영된 ‘요괴다방’의 캐릭터 마카롱과 시그니처 메뉴.</p>
+      </div>
+      <div class="cafe__macs rv">
+        <div class="mac"><img src="assets/cafe/mac_0.jpg" alt="구미호 마카롱"></div>
+        <div class="mac"><img src="assets/cafe/mac_2.jpg" alt="두억시니 마카롱"></div>
+        <div class="mac"><img src="assets/cafe/mac_6.jpg" alt="요괴 마카롱"></div>
+        <div class="mac"><img src="assets/cafe/mac_4.jpg" alt="요괴 마카롱"></div>
+        <div class="mac"><img src="assets/cafe/mac_1.jpg" alt="구미호 마카롱"></div>
+        <div class="mac"><img src="assets/cafe/mac_3.jpg" alt="두억시니 마카롱"></div>
+        <div class="mac"><img src="assets/cafe/mac_7.jpg" alt="요괴 마카롱"></div>
+        <div class="mac"><img src="assets/cafe/mac_5.jpg" alt="요괴 마카롱"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 굿즈 -->
+  <section class="goods" id="goods">
+    <div class="wrap">
+      <div class="rv">
+        <p class="eyebrow">Merchandise · 商品</p>
+        <h2 class="display">굿즈</h2>
+        <p class="body" style="max-width:46ch">요괴어 티셔츠와 핀뱃지, 엽서, 피규어까지 — 여덟 요괴를 일상으로 가져가는 굿즈존.</p>
+      </div>
+      <div class="goods__grid rv">
+        <div class="gi" data-lb="assets/gallery/site_88.jpg"><img src="assets/gallery/site_88.jpg" alt="굿즈"></div>
+        <div class="gi" data-lb="assets/gallery/site_95.jpg"><img src="assets/gallery/site_95.jpg" alt="굿즈"></div>
+        <div class="gi" data-lb="assets/gallery/site_13.jpg"><img src="assets/gallery/site_13.jpg" alt="캐릭터 존"></div>
+      </div>
     </div>
   </section>
 
@@ -271,7 +394,40 @@
     </div>
   </footer>
 
+  <!-- LIGHTBOX -->
+  <div class="lb" id="lb"><span class="lb__x" id="lbx">&times;</span><img id="lbimg" src="" alt=""></div>
+
   <script>
+    // 갤러리 렌더
+    const GAL=[
+      {f:'site_19',c:'전시장 입장',cls:'w h'},
+      {f:'site_107',c:'몰입형 연출',cls:'h'},
+      {f:'site_18',c:'요괴의 방',cls:''},
+      {f:'site_7',c:'관람 현장',cls:'w'},
+      {f:'site_82',c:'요괴어 네온',cls:''},
+      {f:'site_132',c:'캐릭터 갤러리',cls:''},
+      {f:'site_38',c:'체험 공간',cls:'h'},
+      {f:'site_24',c:'관람 현장',cls:'w'},
+      {f:'site_111',c:'전시 분위기',cls:''},
+      {f:'site_79',c:'몰입형 연출',cls:''},
+      {f:'site_123',c:'전시 아카이브',cls:''},
+      {f:'site_50',c:'관람객',cls:''}
+    ];
+    const gg=document.getElementById('galGrid');
+    GAL.forEach(g=>{
+      const d=document.createElement('div'); d.className='gal__item '+g.cls; d.dataset.lb='assets/gallery/'+g.f+'.jpg';
+      d.innerHTML=`<img src="assets/gallery/${g.f}.jpg" alt="${g.c}" loading="lazy"><span class="gal__cap">${g.c}</span>`;
+      gg.appendChild(d);
+    });
+    // 라이트박스
+    const lb=document.getElementById('lb'), lbimg=document.getElementById('lbimg');
+    function openLb(src){lbimg.src=src;lb.classList.add('open');document.body.style.overflow='hidden';}
+    function closeLb(){lb.classList.remove('open');document.body.style.overflow='';}
+    document.addEventListener('click',e=>{const t=e.target.closest('[data-lb]');if(t)openLb(t.dataset.lb);});
+    document.getElementById('lbx').addEventListener('click',closeLb);
+    lb.addEventListener('click',e=>{if(e.target===lb)closeLb();});
+    addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
     // nav solid on scroll
     const nav=document.getElementById('nav');
     addEventListener('scroll',()=>nav.classList.toggle('solid',scrollY>40));
